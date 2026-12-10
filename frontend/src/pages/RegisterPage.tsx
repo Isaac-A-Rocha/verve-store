@@ -227,9 +227,10 @@ export function RegisterFormPage() {
       <header className="w-full bg-surface/90 backdrop-blur-md border-b border-sand-border">
         <div className="mx-auto flex h-[72px] max-w-[920px] items-center justify-between px-6">
           <VerveBrand />
-          <div className="flex items-center gap-3">
-            <span className="rounded-full bg-terracotta-soft px-3.5 py-1 text-xs font-semibold text-terracotta">
-              Passo 2 de 2 · Dados e Entrega
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <span className="rounded-full bg-terracotta-soft px-3 py-1 text-xs font-semibold text-terracotta whitespace-nowrap">
+              <span className="sm:hidden">Passo 2/2</span>
+              <span className="hidden sm:inline">Passo 2 de 2 · Dados e Entrega</span>
             </span>
             <ThemeToggleButton />
           </div>

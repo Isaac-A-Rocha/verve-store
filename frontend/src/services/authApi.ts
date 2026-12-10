@@ -96,10 +96,23 @@ async function request<T>(path: string, init: RequestInit = {}, auth = false, re
   }
 
   let res: Response;
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 10000);
   try {
-    res = await fetch(`${API_BASE}${path}`, { ...init, headers });
-  } catch {
-    throw new ApiError('Servidor indisponível. Verifique se o back-end .NET está em execução em http://localhost:5000.', 0);
+    res = await fetch(`${API_BASE}${path}`, { ...init, headers, signal: controller.signal });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw new ApiError(
+        'Tempo limite esgotado ao conectar com a API. Verifique se o back-end .NET está em execução em http://localhost:5000.',
+        0
+      );
+    }
+    throw new ApiError(
+      'Servidor indisponível. Verifique se o back-end .NET está em execução em http://localhost:5000.',
+      0
+    );
+  } finally {
+    window.clearTimeout(timeoutId);
   }
 
   if (res.status === 401 && auth && retryOn401) {
