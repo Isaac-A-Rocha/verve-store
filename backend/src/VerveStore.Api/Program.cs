@@ -4,20 +4,37 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using VerveStore.Api.Configuration;
 using VerveStore.Application.Auth;
 using VerveStore.Infrastructure.Auth;
 using VerveStore.Infrastructure.Data;
 
+// Load centralized `.env` from repository root before reading configuration
+EnvFileLoader.Load();
+
 var builder = WebApplication.CreateBuilder(args);
 
-// --- Configuration ---
+// --- Configuration & Fail-Fast Validation ---
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "ConnectionStrings__DefaultConnection não configurada. Copie `.env.example` para `.env` na raiz do repositório e informe a string de conexão.");
+}
+
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection(JwtSettings.SectionName));
 var jwtSettings = builder.Configuration.GetSection(JwtSettings.SectionName).Get<JwtSettings>()
-    ?? throw new InvalidOperationException("Seção Jwt ausente em appsettings.json.");
+    ?? throw new InvalidOperationException("Configuração JWT ausente. Verifique as variáveis Jwt__* no arquivo `.env`.");
+
+if (string.IsNullOrWhiteSpace(jwtSettings.SecretKey) || jwtSettings.SecretKey.Length < 32)
+{
+    throw new InvalidOperationException(
+        "Jwt__SecretKey deve estar definida no arquivo `.env` com pelo menos 32 caracteres.");
+}
 
 // --- Database (SQL Server + EF Core) ---
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(connectionString));
 
 // --- Application & Infrastructure DI ---
 builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -92,6 +109,15 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 var app = builder.Build();
+
+// --- Basic Security Headers ---
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["X-Frame-Options"] = "DENY";
+    context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    await next();
+});
 
 // --- Global Exception Handling ---
 app.Use(async (context, next) =>
