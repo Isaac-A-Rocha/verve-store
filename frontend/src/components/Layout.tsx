@@ -1,7 +1,79 @@
-import { useState, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Activity, Eye, EyeOff, LogOut, User } from 'lucide-react';
+import { Activity, ChevronLeft, ChevronRight, Eye, EyeOff, LogOut, User } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+
+import slideAthleisure from '../assets/campaign/slide-1-athleisure.jpg';
+import slideRunning from '../assets/campaign/slide-2-running.jpg';
+import slideGym from '../assets/campaign/slide-3-gym.jpg';
+import slideBeachVolley from '../assets/campaign/slide-4-beachvolley.jpg';
+import slideWellness from '../assets/campaign/slide-5-wellness.jpg';
+
+interface CampaignSlide {
+  id: string;
+  image: string;
+  alt: string;
+  objectPosition: string;
+  badge: string;
+  headline: string;
+  caption: string;
+  pills: string[];
+}
+
+const CAMPAIGN_SLIDES: CampaignSlide[] = [
+  {
+    id: 'athleisure',
+    image: slideAthleisure,
+    alt: 'Verve Athletics — Athleisure e rotina esportiva ao ar livre',
+    objectPosition: 'object-[center_18%]',
+    badge: 'Athleisure · Rotina',
+    headline: 'Movimento, conforto e performance em cada detalhe.',
+    caption: 'Roupas esportivas e acessórios técnicos criados para o treino, a corrida e a sua rotina.',
+    pills: ['Tecido Respirável', 'Bolsas & Garrafas', 'Troca Fácil'],
+  },
+  {
+    id: 'running',
+    image: slideRunning,
+    alt: 'Verve Athletics — Corredores com óculos de corrida ao ar livre',
+    objectPosition: 'object-[center_20%]',
+    badge: 'Corrida · Performance',
+    headline: 'Leveza para ir mais longe a cada quilômetro.',
+    caption: 'Óculos esportivos de alta proteção, peças ultraleves e tênis feitos para acompanhar o seu ritmo.',
+    pills: ['Óculos UV400', 'Secagem Rápida', 'Alta Leveza'],
+  },
+  {
+    id: 'gym',
+    image: slideGym,
+    alt: 'Verve Athletics — Casal treinando em estúdio moderno e iluminado',
+    objectPosition: 'object-[center_18%]',
+    badge: 'Treino · Força',
+    headline: 'Conforto e sustentação para evoluir juntos.',
+    caption: 'Conjuntos de compressão inteligente, camisetas dry-fit e acessórios para cada série.',
+    pills: ['Compressão Leve', 'Toque Macio', 'Zero Transparência'],
+  },
+  {
+    id: 'beachvolley',
+    image: slideBeachVolley,
+    alt: 'Verve Athletics — Vôlei de praia ao pôr do sol',
+    objectPosition: 'object-[center_22%]',
+    badge: 'Beach Sports · Vôlei',
+    headline: 'Energia ao ar livre sob o sol da praia.',
+    caption: 'Proteção solar UV50+, viseiras, óculos esportivos e modelagem livre para jogar na areia.',
+    pills: ['Proteção UV50+', 'Viseiras & Óculos', 'Areia & Sol'],
+  },
+  {
+    id: 'wellness',
+    image: slideWellness,
+    alt: 'Verve Athletics — Yoga e mobilidade ao ar livre',
+    objectPosition: 'object-[center_22%]',
+    badge: 'Yoga & Bem-estar',
+    headline: 'Equilíbrio entre intensidade e recuperação.',
+    caption: 'Tecidos segunda pele, tapetes e garrafas térmicas pensados para o seu momento de pausa.',
+    pills: ['Segunda Pele', 'Tapetes & Garrafas', 'Flexibilidade Total'],
+  },
+];
+
+const SLIDE_INTERVAL_MS = 5500;
 
 export function VerveBrand({ light = false }: { light?: boolean }) {
   return (
@@ -41,47 +113,122 @@ interface AuthCozyLayoutProps {
   caption?: string;
 }
 
-export function AuthCozyLayout({
-  children,
-  activeTab,
-  headline = 'Movimento, conforto e performance em cada detalhe.',
-  caption = 'Roupas esportivas e acessórios técnicos criados para o treino, a corrida e a sua rotina.',
-}: AuthCozyLayoutProps) {
+export function AuthCozyLayout({ children, activeTab }: AuthCozyLayoutProps) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % CAMPAIGN_SLIDES.length);
+    }, SLIDE_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const currentSlide = CAMPAIGN_SLIDES[currentIndex];
+
+  const goPrev = () =>
+    setCurrentIndex((prev) => (prev - 1 + CAMPAIGN_SLIDES.length) % CAMPAIGN_SLIDES.length);
+  const goNext = () => setCurrentIndex((prev) => (prev + 1) % CAMPAIGN_SLIDES.length);
+
   return (
     <div className="min-h-screen w-full bg-cream p-3 sm:p-5 lg:p-6 flex items-stretch justify-center">
       <div className="w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-        {/* Left Framed Athletic Lifestyle Panel */}
-        <aside className="relative lg:col-span-6 xl:col-span-6 rounded-[24px] lg:rounded-[28px] overflow-hidden bg-[#D5DDD8] min-h-[210px] sm:min-h-[250px] lg:min-h-full shadow-[0_20px_50px_-20px_rgba(23,26,24,0.2)]">
-          <img
-            src="/images/campaign-fitness.jpg"
-            alt="Verve Athletics — Roupas e acessórios esportivos"
-            className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#13241D]/35 via-transparent to-[#101C17]/75" />
+        {/* Left Framed 5-Slide Athletic Carousel Panel */}
+        <aside
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          className="relative lg:col-span-6 xl:col-span-6 rounded-[24px] lg:rounded-[28px] overflow-hidden bg-[#1D2B24] min-h-[240px] sm:min-h-[280px] lg:min-h-full shadow-[0_20px_50px_-20px_rgba(23,26,24,0.22)] select-none"
+        >
+          {/* Stacked slides for silky crossfade + gentle zoom */}
+          {CAMPAIGN_SLIDES.map((slide, idx) => {
+            const isActive = idx === currentIndex;
+            return (
+              <img
+                key={slide.id}
+                src={slide.image}
+                alt={slide.alt}
+                className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition} transition-all duration-1000 ease-out ${
+                  isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
+                }`}
+              />
+            );
+          })}
+
+          {/* Warm balanced scrim for crisp text readability */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#101C17]/40 via-[#101C17]/5 to-[#0E1713]/80" />
 
           <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8 xl:p-10">
-            <div className="flex items-center justify-between">
+            {/* Top Bar: Brand + Dynamic Sport Style Badge */}
+            <div className="flex items-center justify-between gap-3">
               <VerveBrand light />
-              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 px-3.5 py-1.5 text-xs font-medium text-white">
+              <span
+                key={currentSlide.badge}
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 px-3.5 py-1.5 text-xs font-medium text-white animate-soft-up"
+              >
                 <Activity className="h-3.5 w-3.5" />
-                Coleção Performance
+                {currentSlide.badge}
               </span>
             </div>
 
-            <div className="hidden lg:block max-w-md space-y-4">
-              <h2 className="text-3xl xl:text-[34px] font-bold leading-[1.15] tracking-[-0.025em] text-white">
-                {headline}
-              </h2>
-              <p className="text-sm leading-relaxed text-white/85">{caption}</p>
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                {['Tecido Respirável', 'Acessórios Técnicos', 'Troca Fácil'].map((pill) => (
-                  <span
-                    key={pill}
-                    className="rounded-full bg-white/18 backdrop-blur-md border border-white/20 px-3 py-1 text-xs font-medium text-white/95"
+            {/* Bottom Storytelling + Carousel Controls */}
+            <div className="space-y-5">
+              <div key={currentSlide.id} className="hidden lg:block max-w-md space-y-3 animate-soft-up">
+                <h2 className="text-3xl xl:text-[34px] font-bold leading-[1.15] tracking-[-0.025em] text-white">
+                  {currentSlide.headline}
+                </h2>
+                <p className="text-sm leading-relaxed text-white/85">{currentSlide.caption}</p>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {currentSlide.pills.map((pill) => (
+                    <span
+                      key={pill}
+                      className="rounded-full bg-white/18 backdrop-blur-md border border-white/20 px-3 py-1 text-xs font-medium text-white/95"
+                    >
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Slide Indicators + Prev/Next Buttons */}
+              <div className="flex items-center justify-between gap-4 pt-1">
+                <div className="flex items-center gap-2" role="tablist" aria-label="Estilos esportivos">
+                  {CAMPAIGN_SLIDES.map((slide, idx) => {
+                    const active = idx === currentIndex;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        aria-label={`Ver slide ${idx + 1}: ${slide.badge}`}
+                        onClick={() => setCurrentIndex(idx)}
+                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                          active ? 'w-9 bg-white' : 'w-4 bg-white/40 hover:bg-white/70'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    aria-label="Slide anterior"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white/18 backdrop-blur-md border border-white/25 text-white hover:bg-white/30 transition-colors cursor-pointer"
                   >
-                    {pill}
-                  </span>
-                ))}
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    aria-label="Próximo slide"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white/18 backdrop-blur-md border border-white/25 text-white hover:bg-white/30 transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
