@@ -3,21 +3,22 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  /* Warm & Cozy Natural Design System — Verve Store */
-  --color-cream: #F7F3EE;
-  --color-cream-deep: #EFE8DF;
-  --color-surface: #FFFDFB;
-  --color-espresso: #261F1B;
-  --color-taupe: #6E6259;
-  --color-taupe-light: #9B8F85;
-  --color-sand-border: #E7DDD3;
+  /* Modern Athletic & Natural Design System — Verve Store */
+  --color-cream: #F5F5F2;
+  --color-cream-deep: #EAECE7;
+  --color-surface: #FFFFFF;
+  --color-espresso: #171A18;
+  --color-taupe: #5B635E;
+  --color-taupe-light: #8A938D;
+  --color-sand-border: #E2E5E0;
 
-  --color-terracotta: #B45F3E;
-  --color-terracotta-hover: #9B4E30;
-  --color-terracotta-soft: #F4E7E0;
+  /* Athletic Pine / Forest Accent (On Running / Alo / Track&Field feel) */
+  --color-terracotta: #1E4D3B;
+  --color-terracotta-hover: #15392B;
+  --color-terracotta-soft: #E8F2EE;
 
-  --color-danger: #C2413B;
-  --color-success: #2F7D57;
+  --color-danger: #C23B3B;
+  --color-success: #1E7A4C;
 }
 
 @layer base {

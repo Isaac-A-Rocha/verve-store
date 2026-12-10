@@ -97,7 +97,7 @@ export function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(180,95,62,0.55)] hover:bg-terracotta-hover disabled:opacity-60 cursor-pointer"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(30,77,59,0.5)] hover:bg-terracotta-hover disabled:opacity-60 cursor-pointer"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               Enviar código
@@ -147,7 +147,7 @@ export function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(180,95,62,0.55)] hover:bg-terracotta-hover disabled:opacity-60 cursor-pointer"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(30,77,59,0.5)] hover:bg-terracotta-hover disabled:opacity-60 cursor-pointer"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               Redefinir senha

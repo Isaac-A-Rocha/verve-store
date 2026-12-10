@@ -1,6 +1,6 @@
-# Verve Store
+# Verve Store (Verve Athletics)
 
-E-commerce de vestuário geral e calçados — **React + TypeScript + Tailwind CSS** no front-end e **ASP.NET Core (.NET 9) + Entity Framework Core + SQL Server** no back-end.
+E-commerce de **roupas e acessórios esportivos** (corrida, treino, athleisure, calçados e equipamentos) — **React + TypeScript + Tailwind CSS** no front-end e **ASP.NET Core (.NET 9) + Entity Framework Core + SQL Server** no back-end.
 
 ## Documentação
 

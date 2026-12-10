@@ -15,9 +15,10 @@ Antes de criar ou alterar qualquer arquivo neste repositório, siga rigorosament
    - Respeite a separação `Domain` / `Application` / `Infrastructure` / `Api`. Controllers devem ser finos e sempre retornar DTOs (nunca entidades do EF Core).
    - No React/TypeScript: modo `strict`, sem `any`, sem duplicação, sem código morto e sem banners/badges de debug ou "conta demo" visíveis na UI do cliente.
 
-4. **Design System Aconchegante & Natural (`verve store`):**
-   - Use os tokens definidos em `frontend/src/index.css` (`cream #F7F3EE`, `surface #FFFDFB`, `espresso #261F1B`, `taupe #6E6259`, `sand-border #E7DDD3`, `terracotta #B45F3E`, `danger #C2413B`, `success #2F7D57`) e a fonte moderna `Plus Jakarta Sans`.
-   - Mantenha uma estética moderna, quente e aconchegante (fotografia com luz natural dourada, cantos arredondados macios `rounded-xl`/`rounded-3xl`, sombras suaves, sem concreto frio, sem fonte serifada rígida e sem rodapé pesado em telas de autenticação).
+4. **Design System Atlético & Natural (`verve athletics` — Roupas & Acessórios Esportivos):**
+   - Segmento da loja: **fitness, corrida, treino, athleisure, calçados e acessórios esportivos** (garrafas térmicas, mochilas, bonés dry-fit, meias de compressão, etc.).
+   - Use os tokens definidos em `frontend/src/index.css` (`cream #F5F5F2`, `surface #FFFFFF`, `espresso #171A18`, `taupe #5B635E`, `sand-border #E2E5E0`, destaque Forest Green `#1E4D3B`, `danger #C23B3B`, `success #1E7A4C`) e a fonte moderna `Plus Jakarta Sans`.
+   - Mantenha uma estética esportiva limpa, luminosa, moderna e aconchegante (estilo On Running / Alo / Track&Field, cantos arredondados `rounded-xl`/`rounded-3xl`, sem visual escuro agressivo de academia genérica e sem rodapé pesado em telas de autenticação).
 
 5. **Validação obrigatória antes de concluir:**
    - Execute `dotnet build backend/VerveStore.sln` e `npm --prefix frontend run build` sem erros e verifique que `.env` não está sendo versionado.

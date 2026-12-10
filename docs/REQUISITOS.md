@@ -12,18 +12,18 @@ Documento consolidado de requisitos funcionais, não-funcionais, jornadas de usu
 | Item | Definição Fechada |
 | :--- | :--- |
 | **Nome / Marca** | **Verve Store** (`verve-store`) |
-| **Segmento** | E-commerce B2C de **vestuário geral e calçados** (apenas peças novas) |
+| **Segmento** | E-commerce B2C de **roupas e acessórios esportivos** (corrida, treino, athleisure, calçados e equipamentos — apenas peças novas) |
 | **Front-end** | **React + TypeScript + Vite + Tailwind CSS** |
 | **Back-end** | **ASP.NET Core Web API (.NET 9)** com arquitetura em camadas (Controllers, Services, Repositories/EF Core) |
 | **Banco de Dados** | **SQL Server** + **Entity Framework Core** (suporte a SQL Server local e `docker-compose.yml` com SQL Server 2022) |
-| **Identidade Visual** | Paleta original do Figma (`#C92071`, `#991956`, `#1F1F1F`, `#F6AA1C`, fonte `Inter`) |
+| **Identidade Visual** | Design System **Atlético & Natural** (`#F5F5F2`, `#FFFFFF`, `#171A18`, `#1E4D3B` Forest Green, fonte `Plus Jakarta Sans`) |
 | **Pagamento e Frete** | Simulados na API .NET (Cartão de Crédito, Boleto e Pix; tabela de frete por CEP/região) + **ViaCEP real** para endereço |
 | **Estratégia** | Desenvolvimento **Full-Stack desde a Fase 1** (banco + API .NET + front-end React integrados por entrega) |
 
 ### Adaptações em Relação ao Figma Original
 
 1. **Branding:** Substituição de *Drip Store / Digital Store* por **Verve Store** em logo, cabeçalho, rodapé, formulários e recibo.
-2. **Categorias de Vestuário:** Substituição de *Headphones* por categorias 100% de moda/vestuário (ex.: `Camisetas`, `Calças`, `Jaquetas & Moletons`, `Bonés & Acessórios`, `Tênis & Calçados`).
+2. **Categorias Esportivas:** Categorias focadas em fitness e esporte no geral: `Corrida`, `Treino`, `Athleisure`, `Calçados` e `Acessórios Esportivos` (garrafas térmicas, mochilas, bonés dry-fit, meias de compressão, straps/faixas).
 3. **Grade de Tamanhos Dinâmica:** No lugar de apenas `39–43`, cada produto define sua grade conforme a categoria: roupas (`PP`, `P`, `M`, `G`, `GG`, `XG`), calças (`36`–`48`), calçados (`34`–`45`) e acessórios (`Único`).
 4. **Filtro "Novo / Usado" Removido:** Catálogo exclusivo de peças novas (mais limpo e coerente com a proposta).
 5. **Formulários Completos:** Inclusão dos campos **Senha / Confirmar Senha** no cadastro (Etapa 2) e **Número / UF** no endereço de entrega.

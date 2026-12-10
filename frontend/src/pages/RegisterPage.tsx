@@ -43,8 +43,8 @@ export function RegisterEmailPage() {
   return (
     <AuthCozyLayout
       activeTab="register"
-      headline="Seu guarda-roupa essencial começa por aqui."
-      caption="Crie sua conta em menos de 1 minuto para salvar endereços, favoritos e acompanhar cada pedido."
+      headline="Equipe sua rotina com estilo e performance."
+      caption="Crie sua conta para salvar favoritos, acompanhar entregas e receber drops esportivos em primeira mão."
     >
       <div className="space-y-7">
         <div className="space-y-2">
@@ -91,7 +91,7 @@ export function RegisterEmailPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="group mt-1 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(180,95,62,0.55)] transition-all hover:bg-terracotta-hover disabled:opacity-60 cursor-pointer"
+            className="group mt-1 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(30,77,59,0.5)] transition-all hover:bg-terracotta-hover disabled:opacity-60 cursor-pointer"
           >
             {submitting ? (
               <>
@@ -458,7 +458,7 @@ export function RegisterFormPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(180,95,62,0.55)] transition-all hover:bg-terracotta-hover disabled:opacity-60 cursor-pointer"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(30,77,59,0.5)] transition-all hover:bg-terracotta-hover disabled:opacity-60 cursor-pointer"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               {submitting ? 'Criando sua conta...' : 'Concluir cadastro'}

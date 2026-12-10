@@ -1,6 +1,6 @@
 import { useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Eye, EyeOff, LogOut, Sparkles, User } from 'lucide-react';
+import { Activity, Eye, EyeOff, LogOut, User } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
 export function VerveBrand({ light = false }: { light?: boolean }) {
@@ -12,22 +12,22 @@ export function VerveBrand({ light = false }: { light?: boolean }) {
       }`}
     >
       <span
-        className={`flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold tracking-tight ${
+        className={`flex h-9 w-9 items-center justify-center rounded-xl text-sm font-extrabold tracking-tight ${
           light
             ? 'bg-white/20 backdrop-blur-md text-white border border-white/25'
-            : 'bg-terracotta text-white shadow-[0_6px_16px_-4px_rgba(180,95,62,0.45)]'
+            : 'bg-terracotta text-white shadow-[0_6px_16px_-4px_rgba(30,77,59,0.45)]'
         }`}
       >
-        v.
+        V
       </span>
       <div className="flex flex-col leading-none">
-        <span className="text-lg font-bold tracking-[-0.02em]">verve</span>
+        <span className="text-lg font-extrabold tracking-[-0.03em] uppercase">verve</span>
         <span
-          className={`text-[10px] font-medium tracking-[0.16em] uppercase mt-0.5 ${
+          className={`text-[9px] font-semibold tracking-[0.2em] uppercase mt-0.5 ${
             light ? 'text-white/80' : 'text-taupe-light'
           }`}
         >
-          store
+          athletics
         </span>
       </div>
     </Link>
@@ -44,38 +44,37 @@ interface AuthCozyLayoutProps {
 export function AuthCozyLayout({
   children,
   activeTab,
-  headline = 'Peças leves, toque macio e estilo para viver bem todos os dias.',
-  caption = 'Vestuário essencial e calçados pensados com conforto real.',
+  headline = 'Movimento, conforto e performance em cada detalhe.',
+  caption = 'Roupas esportivas e acessórios técnicos criados para o treino, a corrida e a sua rotina.',
 }: AuthCozyLayoutProps) {
   return (
     <div className="min-h-screen w-full bg-cream p-3 sm:p-5 lg:p-6 flex items-stretch justify-center">
       <div className="w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-        {/* Left Framed Cozy Photo Panel */}
-        <aside className="relative lg:col-span-6 xl:col-span-6 rounded-[24px] lg:rounded-[28px] overflow-hidden bg-[#DDD2C5] min-h-[210px] sm:min-h-[250px] lg:min-h-full shadow-[0_20px_50px_-20px_rgba(61,44,32,0.18)]">
+        {/* Left Framed Athletic Lifestyle Panel */}
+        <aside className="relative lg:col-span-6 xl:col-span-6 rounded-[24px] lg:rounded-[28px] overflow-hidden bg-[#D5DDD8] min-h-[210px] sm:min-h-[250px] lg:min-h-full shadow-[0_20px_50px_-20px_rgba(23,26,24,0.2)]">
           <img
-            src="/images/campaign-cozy.jpg"
-            alt="Verve Store — Moda confortável e contemporânea"
-            className="absolute inset-0 h-full w-full object-cover object-[center_22%]"
+            src="/images/campaign-fitness.jpg"
+            alt="Verve Athletics — Roupas e acessórios esportivos"
+            className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
           />
-          {/* Warm soft scrim (not harsh black) */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#2B2018]/35 via-transparent to-[#2B2018]/75" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#13241D]/35 via-transparent to-[#101C17]/75" />
 
           <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-8 xl:p-10">
             <div className="flex items-center justify-between">
               <VerveBrand light />
               <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 px-3.5 py-1.5 text-xs font-medium text-white">
-                <Sparkles className="h-3.5 w-3.5" />
-                Nova Coleção
+                <Activity className="h-3.5 w-3.5" />
+                Coleção Performance
               </span>
             </div>
 
             <div className="hidden lg:block max-w-md space-y-4">
-              <h2 className="text-3xl xl:text-[34px] font-semibold leading-[1.18] tracking-[-0.02em] text-white">
+              <h2 className="text-3xl xl:text-[34px] font-bold leading-[1.15] tracking-[-0.025em] text-white">
                 {headline}
               </h2>
               <p className="text-sm leading-relaxed text-white/85">{caption}</p>
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                {['Algodão Premium', 'Troca Fácil', 'Entrega Rápida'].map((pill) => (
+                {['Tecido Respirável', 'Acessórios Técnicos', 'Troca Fácil'].map((pill) => (
                   <span
                     key={pill}
                     className="rounded-full bg-white/18 backdrop-blur-md border border-white/20 px-3 py-1 text-xs font-medium text-white/95"
@@ -88,15 +87,14 @@ export function AuthCozyLayout({
           </div>
         </aside>
 
-        {/* Right Cozy Surface Form Panel */}
-        <main className="lg:col-span-6 xl:col-span-6 rounded-[24px] lg:rounded-[28px] bg-surface border border-sand-border/80 shadow-[0_20px_50px_-24px_rgba(61,44,32,0.1)] flex flex-col justify-between px-6 sm:px-10 xl:px-14 py-7 sm:py-9">
-          {/* Top segmented pill switcher */}
+        {/* Right Clean Modern Surface Form Panel */}
+        <main className="lg:col-span-6 xl:col-span-6 rounded-[24px] lg:rounded-[28px] bg-surface border border-sand-border/90 shadow-[0_20px_50px_-24px_rgba(23,26,24,0.08)] flex flex-col justify-between px-6 sm:px-10 xl:px-14 py-7 sm:py-9">
           <div className="flex items-center justify-between gap-4">
             <div className="lg:hidden">
-              <span className="text-xs font-semibold text-terracotta">Bem-vindo à Verve</span>
+              <span className="text-xs font-semibold text-terracotta">Verve Athletics</span>
             </div>
             {activeTab && (
-              <div className="ml-auto inline-flex rounded-full bg-cream p-1 border border-sand-border/70">
+              <div className="ml-auto inline-flex rounded-full bg-cream p-1 border border-sand-border/80">
                 <Link
                   to="/login"
                   className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
@@ -121,12 +119,10 @@ export function AuthCozyLayout({
             )}
           </div>
 
-          {/* Centered Form Content */}
           <div className="w-full max-w-[400px] mx-auto my-auto py-8 animate-soft-up">
             {children}
           </div>
 
-          {/* Subtle minimal bottom bar */}
           <footer className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-sand-border/70 text-xs text-taupe-light">
             <span>© 2026 Verve Store</span>
             <div className="flex items-center gap-4">
@@ -137,7 +133,7 @@ export function AuthCozyLayout({
                 Termos
               </a>
               <a href="#ajuda" className="hover:text-espresso transition-colors">
-                Ajuda
+                Suporte
               </a>
             </div>
           </footer>
@@ -157,8 +153,9 @@ export function StoreHeader() {
         <div className="flex items-center gap-10">
           <VerveBrand />
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-taupe">
-            <a href="#novidades" className="hover:text-espresso transition-colors">Novidades</a>
-            <a href="#roupas" className="hover:text-espresso transition-colors">Roupas</a>
+            <a href="#corrida" className="hover:text-espresso transition-colors">Corrida</a>
+            <a href="#treino" className="hover:text-espresso transition-colors">Treino</a>
+            <a href="#athleisure" className="hover:text-espresso transition-colors">Athleisure</a>
             <a href="#calcados" className="hover:text-espresso transition-colors">Calçados</a>
             <a href="#acessorios" className="hover:text-espresso transition-colors">Acessórios</a>
           </nav>
@@ -232,7 +229,7 @@ export function CozyField({
         <input
           id={id}
           type={inputType}
-          className={`h-12 w-full rounded-xl border bg-cream/65 text-sm text-espresso placeholder:text-taupe-light outline-none transition-all focus:bg-surface focus:ring-4 ${
+          className={`h-12 w-full rounded-xl border bg-cream/70 text-sm text-espresso placeholder:text-taupe-light outline-none transition-all focus:bg-surface focus:ring-4 ${
             icon ? 'pl-10 pr-4' : 'px-4'
           } ${isPassword ? 'pr-11' : ''} ${
             error

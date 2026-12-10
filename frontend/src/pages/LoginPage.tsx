@@ -43,10 +43,10 @@ export function LoginPage() {
       <div className="space-y-7">
         <div className="space-y-2">
           <h1 className="text-[28px] sm:text-[32px] font-bold tracking-[-0.025em] text-espresso leading-tight">
-            Que bom ver você
+            Que bom ter você de volta
           </h1>
           <p className="text-sm text-taupe leading-relaxed">
-            Entre na sua conta para acompanhar pedidos, endereços e peças salvas.
+            Entre na sua conta Verve para acompanhar pedidos, favoritos e lançamentos esportivos.
           </p>
         </div>
 
@@ -101,7 +101,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="group mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(180,95,62,0.55)] transition-all hover:bg-terracotta-hover hover:shadow-[0_12px_28px_-8px_rgba(180,95,62,0.65)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            className="group mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(30,77,59,0.5)] transition-all hover:bg-terracotta-hover hover:shadow-[0_12px_28px_-8px_rgba(30,77,59,0.6)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
           >
             {submitting ? (
               <>
