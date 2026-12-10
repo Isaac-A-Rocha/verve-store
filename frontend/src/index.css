@@ -1,33 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
 
-  /* Figma Official Palette */
-  --color-primary: #C92071;
-  --color-tertiary: #991956;
-  --color-secondary: #B5B6F2;
-
-  --color-dark-gray: #1F1F1F;
-  --color-dark-gray-2: #474747;
-  --color-dark-gray-3: #666666;
-  --color-light-gray: #8F8F8F;
-  --color-light-gray-2: #CCCCCC;
-  --color-light-gray-3: #F5F5F5;
-
-  --color-warning: #F6AA1C;
-  --color-success: #52CA76;
-  --color-error: #EE4266;
+  /* Editorial Contemporary Fashion Palette */
+  --color-canvas: #FAF9F6;
+  --color-surface: #FFFFFF;
+  --color-ink: #111111;
+  --color-ink-muted: #5C5954;
+  --color-ink-subtle: #8C8881;
+  --color-line: #E5E1D8;
+  --color-line-strong: #111111;
+  --color-danger: #B91C1C;
+  --color-success: #166534;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
-    color: var(--color-dark-gray);
-    background-color: #F9F8FE;
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
-.auth-hero-bg {
-  background: linear-gradient(180deg, #B5B6F2 0%, #EFEFFF 100%);
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

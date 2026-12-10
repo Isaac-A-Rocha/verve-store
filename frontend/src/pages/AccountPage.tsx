@@ -1,5 +1,5 @@
-import { ShieldCheck, Package, User, CreditCard, LogOut } from 'lucide-react';
-import { AuthHeader, Footer } from '../components/Layout';
+import { CreditCard, LogOut, MapPin, Package, User } from 'lucide-react';
+import { StoreHeader } from '../components/Layout';
 import { useAuth } from '../contexts/AuthContext';
 
 export function AccountPage() {
@@ -7,76 +7,103 @@ export function AccountPage() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F8FE]">
-      <AuthHeader showUserBar />
+    <div className="min-h-screen flex flex-col bg-canvas">
+      <StoreHeader />
 
-      <main className="flex-1 py-12">
-        <div className="mx-auto max-w-[1240px] px-6 md:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-            {/* Sidebar — Figma "Minhas Informações" menu */}
-            <aside className="md:col-span-4 lg:col-span-3 rounded-[4px] bg-white p-7 shadow-[0_4px_20px_rgba(31,31,31,0.04)]">
-              <nav className="divide-y divide-light-gray-2 text-sm">
-                <div className="pb-4 font-bold text-dark-gray-2 flex items-center gap-2">
-                  <User className="h-4 w-4 text-primary" />
-                  Meu Perfil
-                </div>
-                <div className="py-4 text-dark-gray-3 flex items-center gap-2">
-                  <Package className="h-4 w-4" />
-                  Meus Pedidos
-                  <span className="ml-auto text-[11px] rounded bg-light-gray-3 px-2 py-0.5">Em breve</span>
-                </div>
-                <div className="py-4 font-bold text-primary flex items-center gap-2">
+      <main className="flex-1 py-12 sm:py-16">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-10 animate-fade-up">
+          {/* Editorial page header */}
+          <div className="mb-10 pb-8 border-b border-line flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">
+                Área do Cliente
+              </p>
+              <h1 className="font-editorial text-4xl sm:text-5xl text-ink font-normal">
+                Minha Conta
+              </h1>
+            </div>
+            <p className="text-sm text-ink-muted">
+              Bem-vindo, <span className="text-ink font-medium">{user.fullName}</span>
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            {/* Editorial sidebar nav */}
+            <aside className="lg:col-span-3">
+              <nav className="flex flex-col space-y-1 text-xs font-medium uppercase tracking-[0.14em]">
+                <div className="flex items-center gap-3 border-l-2 border-ink bg-surface px-4 py-3.5 text-ink font-semibold">
+                  <User className="h-4 w-4 stroke-[1.6]" />
                   Minhas Informações
                 </div>
-                <div className="py-4 text-dark-gray-3 flex items-center gap-2">
-                  <CreditCard className="h-4 w-4" />
-                  Métodos de Pagamento
+                <div className="flex items-center justify-between border-l-2 border-transparent px-4 py-3.5 text-ink-subtle">
+                  <span className="inline-flex items-center gap-3">
+                    <Package className="h-4 w-4 stroke-[1.6]" />
+                    Meus Pedidos
+                  </span>
+                  <span className="text-[10px] tracking-widest">Em breve</span>
+                </div>
+                <div className="flex items-center gap-3 border-l-2 border-transparent px-4 py-3.5 text-ink-subtle">
+                  <MapPin className="h-4 w-4 stroke-[1.6]" />
+                  Endereços
+                </div>
+                <div className="flex items-center gap-3 border-l-2 border-transparent px-4 py-3.5 text-ink-subtle">
+                  <CreditCard className="h-4 w-4 stroke-[1.6]" />
+                  Pagamentos
                 </div>
                 <button
                   type="button"
                   onClick={logout}
-                  className="pt-4 w-full text-left font-medium text-error hover:underline flex items-center gap-2 cursor-pointer"
+                  className="mt-4 flex items-center gap-3 border-l-2 border-transparent px-4 py-3.5 text-left text-danger hover:bg-danger/5 transition-colors cursor-pointer"
                 >
-                  <LogOut className="h-4 w-4" />
+                  <LogOut className="h-4 w-4 stroke-[1.6]" />
                   Sair da conta
                 </button>
               </nav>
             </aside>
 
-            {/* Main Profile Card */}
-            <section className="md:col-span-8 lg:col-span-9 rounded-[4px] bg-white p-7 sm:p-8 shadow-[0_4px_20px_rgba(31,31,31,0.04)]">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-light-gray-2">
-                <h1 className="text-lg font-bold text-dark-gray-2">Minhas Informações</h1>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-success/15 px-3 py-1 text-xs font-semibold text-[#2E8B4B]">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  Autenticado via JWT ({user.role})
-                </span>
+            {/* Account Content */}
+            <section className="lg:col-span-9 space-y-6">
+              {/* Dados Pessoais */}
+              <div className="rounded-[2px] border border-line bg-surface p-7 sm:p-9">
+                <div className="flex items-center justify-between pb-4 border-b border-line mb-6">
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink">
+                    Dados Pessoais
+                  </h2>
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
+                    Membro Verve
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <DetailItem label="Nome Completo" value={user.fullName} />
+                  <DetailItem label="CPF" value={user.cpf} />
+                  <DetailItem label="E-mail" value={user.email} />
+                  <DetailItem label="Celular" value={user.phone} />
+                </div>
               </div>
 
-              <div className="py-6 border-b border-light-gray-2 space-y-3">
-                <h2 className="text-base font-bold text-dark-gray-2 mb-3">Informações Pessoais</h2>
-                <InfoRow label="Nome" value={user.fullName} />
-                <InfoRow label="CPF" value={user.cpf} />
-                <InfoRow label="Email" value={user.email} />
-                <InfoRow label="Celular" value={user.phone} />
-              </div>
+              {/* Endereço Principal */}
+              <div className="rounded-[2px] border border-line bg-surface p-7 sm:p-9">
+                <div className="flex items-center justify-between pb-4 border-b border-line mb-6">
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink">
+                    Endereço Principal
+                  </h2>
+                </div>
 
-              <div className="pt-6 space-y-3">
-                <h2 className="text-base font-bold text-dark-gray-2 mb-3">Informações de Entrega</h2>
                 {user.address ? (
-                  <>
-                    <InfoRow
-                      label="Endereço"
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <DetailItem
+                      label="Logradouro"
                       value={`${user.address.street}, ${user.address.number}${
                         user.address.complement ? ` — ${user.address.complement}` : ''
                       }`}
                     />
-                    <InfoRow label="Bairro" value={user.address.neighborhood} />
-                    <InfoRow label="Cidade" value={`${user.address.city}, ${user.address.state}`} />
-                    <InfoRow label="CEP" value={user.address.zipCode} />
-                  </>
+                    <DetailItem label="Bairro" value={user.address.neighborhood} />
+                    <DetailItem label="Cidade / UF" value={`${user.address.city}, ${user.address.state}`} />
+                    <DetailItem label="CEP" value={user.address.zipCode} />
+                  </div>
                 ) : (
-                  <p className="text-sm text-light-gray">Nenhum endereço cadastrado.</p>
+                  <p className="text-sm text-ink-subtle">Nenhum endereço principal cadastrado.</p>
                 )}
               </div>
             </section>
@@ -84,16 +111,25 @@ export function AccountPage() {
         </div>
       </main>
 
-      <Footer />
+      <footer className="border-t border-line bg-surface py-6">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 md:px-10 text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
+          <span>© 2026 VERVE STORE</span>
+          <div className="flex items-center gap-6">
+            <a href="#privacidade" className="hover:text-ink transition-colors">Privacidade</a>
+            <a href="#termos" className="hover:text-ink transition-colors">Termos</a>
+            <a href="#contato" className="hover:text-ink transition-colors">Atendimento</a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
 
-function InfoRow({ label, value }: { label: string; value: string }) {
+function DetailItem({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2 text-sm">
-      <span className="text-light-gray font-medium">{label}:</span>
-      <span className="text-dark-gray font-medium">{value}</span>
+    <div className="space-y-1">
+      <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-subtle">{label}</p>
+      <p className="text-sm font-medium text-ink">{value}</p>
     </div>
   );
 }

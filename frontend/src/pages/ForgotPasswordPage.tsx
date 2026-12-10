@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, CheckCircle2, Loader2 } from 'lucide-react';
-import { AuthHeader, Footer, FormField } from '../components/Layout';
+import { AuthSplitLayout, EditorialField } from '../components/Layout';
 import { ApiError, authApi } from '../services/authApi';
 
 export function ForgotPasswordPage() {
@@ -55,124 +55,127 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F8FE]">
-      <AuthHeader />
-
-      <main className="auth-hero-bg flex-1 flex items-center justify-center px-6 py-16">
-        <div className="w-full max-w-[583px] rounded-[4px] bg-white p-[30px] shadow-[0_8px_32px_rgba(31,31,31,0.06)]">
-          <Link
-            to="/login"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-dark-gray-2 hover:text-primary mb-5"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Voltar para o login
-          </Link>
-
-          <h1 className="text-[24px] sm:text-[32px] font-bold text-dark-gray mb-2">Recuperar senha</h1>
-
-          {error && (
-            <div
-              role="alert"
-              className="my-4 flex items-start gap-2.5 rounded-lg border border-error/30 bg-error/10 px-4 py-3 text-sm text-error"
-            >
-              <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          {step === 'request' && (
-            <form onSubmit={handleRequest} className="space-y-5 mt-4" noValidate>
-              <p className="text-sm sm:text-base text-dark-gray-2">
-                Informe o e-mail cadastrado na sua conta Verve Store para gerar um código de redefinição.
-              </p>
-              <FormField
-                id="forgot-email"
-                label="E-mail"
-                type="email"
-                requiredMark
-                placeholder="Insira seu email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-              <button
-                type="submit"
-                disabled={submitting}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-primary text-base font-bold text-light-gray-3 hover:bg-tertiary disabled:opacity-60 cursor-pointer"
-              >
-                {submitting && <Loader2 className="h-5 w-5 animate-spin" />}
-                Enviar código
-              </button>
-            </form>
-          )}
-
-          {step === 'reset' && (
-            <form onSubmit={handleReset} className="space-y-5 mt-4" noValidate>
-              {message && (
-                <div className="rounded-lg border border-secondary bg-[#F9F8FE] px-4 py-3 text-sm text-dark-gray-2">
-                  {message}
-                  {devToken && (
-                    <div className="mt-2 text-xs text-primary break-all">
-                      <strong>Código (ambiente dev):</strong> {devToken}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              <FormField
-                id="reset-token"
-                label="Código de redefinição"
-                requiredMark
-                placeholder="Cole o código recebido"
-                value={token}
-                onChange={(e) => setToken(e.target.value)}
-              />
-              <FormField
-                id="new-password"
-                label="Nova senha"
-                type="password"
-                requiredMark
-                placeholder="Mínimo 6 caracteres"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-              />
-              <FormField
-                id="confirm-new-password"
-                label="Confirmar nova senha"
-                type="password"
-                requiredMark
-                placeholder="Repita a nova senha"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-              />
-              <button
-                type="submit"
-                disabled={submitting}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-primary text-base font-bold text-light-gray-3 hover:bg-tertiary disabled:opacity-60 cursor-pointer"
-              >
-                {submitting && <Loader2 className="h-5 w-5 animate-spin" />}
-                Redefinir senha
-              </button>
-            </form>
-          )}
-
-          {step === 'done' && (
-            <div className="mt-5 space-y-6">
-              <div className="flex items-start gap-3 rounded-lg border border-success/40 bg-success/10 p-4 text-sm text-dark-gray">
-                <CheckCircle2 className="h-5 w-5 text-success shrink-0 mt-0.5" />
-                <span>{message}</span>
-              </div>
-              <Link
-                to="/login"
-                className="flex h-12 w-full items-center justify-center rounded-[8px] bg-primary text-base font-bold text-light-gray-3 hover:bg-tertiary"
-              >
-                Ir para o Login
-              </Link>
-            </div>
-          )}
+    <AuthSplitLayout
+      topAction={
+        <Link
+          to="/login"
+          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink-muted hover:text-ink transition-colors"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Voltar ao login
+        </Link>
+      }
+    >
+      <div className="space-y-6">
+        <div className="space-y-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">
+            Segurança da conta
+          </p>
+          <h1 className="font-editorial text-4xl leading-[1.06] text-ink font-normal">
+            Recuperar senha
+          </h1>
         </div>
-      </main>
 
-      <Footer />
-    </div>
+        {error && (
+          <div
+            role="alert"
+            className="flex items-start gap-2.5 border-l-2 border-danger bg-danger/5 px-3.5 py-3 text-xs leading-relaxed text-danger"
+          >
+            <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
+
+        {step === 'request' && (
+          <form onSubmit={handleRequest} className="space-y-5" noValidate>
+            <p className="text-sm text-ink-muted leading-relaxed">
+              Informe o e-mail vinculado à sua conta para receber um código de redefinição.
+            </p>
+            <EditorialField
+              id="forgot-email"
+              label="E-mail"
+              type="email"
+              requiredMark
+              placeholder="nome@exemplo.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+            <button
+              type="submit"
+              disabled={submitting}
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-[2px] bg-ink text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#2A2A2A] disabled:opacity-60 cursor-pointer"
+            >
+              {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+              Enviar código
+            </button>
+          </form>
+        )}
+
+        {step === 'reset' && (
+          <form onSubmit={handleReset} className="space-y-5" noValidate>
+            {message && (
+              <div className="border-l-2 border-ink bg-canvas px-3.5 py-3 text-xs leading-relaxed text-ink-muted">
+                {message}
+                {devToken && (
+                  <div className="mt-2 font-mono text-[11px] text-ink break-all">
+                    Código (dev): {devToken}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <EditorialField
+              id="reset-token"
+              label="Código de redefinição"
+              requiredMark
+              placeholder="Cole o código recebido"
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+            />
+            <EditorialField
+              id="new-password"
+              label="Nova senha"
+              type="password"
+              requiredMark
+              placeholder="Mínimo 6 caracteres"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+            />
+            <EditorialField
+              id="confirm-new-password"
+              label="Confirmar nova senha"
+              type="password"
+              requiredMark
+              placeholder="Repita a nova senha"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+            />
+            <button
+              type="submit"
+              disabled={submitting}
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-[2px] bg-ink text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#2A2A2A] disabled:opacity-60 cursor-pointer"
+            >
+              {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+              Redefinir senha
+            </button>
+          </form>
+        )}
+
+        {step === 'done' && (
+          <div className="space-y-6">
+            <div className="flex items-start gap-3 border-l-2 border-success bg-success/5 p-4 text-sm text-ink">
+              <CheckCircle2 className="h-5 w-5 text-success shrink-0 mt-0.5" />
+              <span>{message}</span>
+            </div>
+            <Link
+              to="/login"
+              className="flex h-12 w-full items-center justify-center rounded-[2px] bg-ink text-xs font-semibold uppercase tracking-[0.18em] text-white hover:bg-[#2A2A2A]"
+            >
+              Voltar para o login
+            </Link>
+          </div>
+        )}
+      </div>
+    </AuthSplitLayout>
   );
 }
