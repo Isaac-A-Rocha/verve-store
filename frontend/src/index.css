@@ -2,37 +2,36 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-editorial: "Instrument Serif", Georgia, serif;
 
-  /* Editorial Contemporary Fashion Palette */
-  --color-canvas: #FAF9F6;
-  --color-surface: #FFFFFF;
-  --color-ink: #111111;
-  --color-ink-muted: #5C5954;
-  --color-ink-subtle: #8C8881;
-  --color-line: #E5E1D8;
-  --color-line-strong: #111111;
-  --color-danger: #B91C1C;
-  --color-success: #166534;
+  /* Warm & Cozy Natural Design System — Verve Store */
+  --color-cream: #F7F3EE;
+  --color-cream-deep: #EFE8DF;
+  --color-surface: #FFFDFB;
+  --color-espresso: #261F1B;
+  --color-taupe: #6E6259;
+  --color-taupe-light: #9B8F85;
+  --color-sand-border: #E7DDD3;
+
+  --color-terracotta: #B45F3E;
+  --color-terracotta-hover: #9B4E30;
+  --color-terracotta-soft: #F4E7E0;
+
+  --color-danger: #C2413B;
+  --color-success: #2F7D57;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
-    color: var(--color-ink);
-    background-color: var(--color-canvas);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    color: var(--color-espresso);
+    background-color: var(--color-cream);
   }
 }
 
-.font-editorial {
-  font-family: var(--font-editorial);
-}
-
-@keyframes fadeUp {
+@keyframes softFadeUp {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -40,6 +39,6 @@
   }
 }
 
-.animate-fade-up {
-  animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+.animate-soft-up {
+  animation: softFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

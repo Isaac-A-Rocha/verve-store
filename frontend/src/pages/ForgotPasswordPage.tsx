@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, CheckCircle2, Loader2 } from 'lucide-react';
-import { AuthSplitLayout, EditorialField } from '../components/Layout';
+import { AlertCircle, ArrowLeft, CheckCircle2, Loader2, Mail } from 'lucide-react';
+import { AuthCozyLayout, CozyField } from '../components/Layout';
 import { ApiError, authApi } from '../services/authApi';
 
 export function ForgotPasswordPage() {
@@ -55,31 +55,27 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <AuthSplitLayout
-      topAction={
+    <AuthCozyLayout>
+      <div className="space-y-6">
         <Link
           to="/login"
-          className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink-muted hover:text-ink transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe hover:text-espresso transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Voltar ao login
+          Voltar para o login
         </Link>
-      }
-    >
-      <div className="space-y-6">
+
         <div className="space-y-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">
-            Segurança da conta
+          <h1 className="text-[28px] font-bold tracking-[-0.02em] text-espresso">Recuperar senha</h1>
+          <p className="text-sm text-taupe">
+            Vamos ajudar você a recuperar o acesso à sua conta rapidamente.
           </p>
-          <h1 className="font-editorial text-4xl leading-[1.06] text-ink font-normal">
-            Recuperar senha
-          </h1>
         </div>
 
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 border-l-2 border-danger bg-danger/5 px-3.5 py-3 text-xs leading-relaxed text-danger"
+            className="flex items-start gap-2.5 rounded-xl border border-danger/25 bg-danger/8 px-4 py-3 text-xs font-medium text-danger"
           >
             <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
             <span>{error}</span>
@@ -87,23 +83,21 @@ export function ForgotPasswordPage() {
         )}
 
         {step === 'request' && (
-          <form onSubmit={handleRequest} className="space-y-5" noValidate>
-            <p className="text-sm text-ink-muted leading-relaxed">
-              Informe o e-mail vinculado à sua conta para receber um código de redefinição.
-            </p>
-            <EditorialField
+          <form onSubmit={handleRequest} className="space-y-4" noValidate>
+            <CozyField
               id="forgot-email"
-              label="E-mail"
+              label="E-mail cadastrado"
               type="email"
               requiredMark
-              placeholder="nome@exemplo.com"
+              icon={<Mail className="h-4 w-4" />}
+              placeholder="voce@exemplo.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
             <button
               type="submit"
               disabled={submitting}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-[2px] bg-ink text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#2A2A2A] disabled:opacity-60 cursor-pointer"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(180,95,62,0.55)] hover:bg-terracotta-hover disabled:opacity-60 cursor-pointer"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               Enviar código
@@ -112,19 +106,19 @@ export function ForgotPasswordPage() {
         )}
 
         {step === 'reset' && (
-          <form onSubmit={handleReset} className="space-y-5" noValidate>
+          <form onSubmit={handleReset} className="space-y-4" noValidate>
             {message && (
-              <div className="border-l-2 border-ink bg-canvas px-3.5 py-3 text-xs leading-relaxed text-ink-muted">
+              <div className="rounded-xl border border-sand-border bg-cream px-4 py-3 text-xs leading-relaxed text-taupe">
                 {message}
                 {devToken && (
-                  <div className="mt-2 font-mono text-[11px] text-ink break-all">
+                  <div className="mt-2 font-mono text-[11px] text-espresso break-all">
                     Código (dev): {devToken}
                   </div>
                 )}
               </div>
             )}
 
-            <EditorialField
+            <CozyField
               id="reset-token"
               label="Código de redefinição"
               requiredMark
@@ -132,7 +126,7 @@ export function ForgotPasswordPage() {
               value={token}
               onChange={(e) => setToken(e.target.value)}
             />
-            <EditorialField
+            <CozyField
               id="new-password"
               label="Nova senha"
               type="password"
@@ -141,7 +135,7 @@ export function ForgotPasswordPage() {
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
             />
-            <EditorialField
+            <CozyField
               id="confirm-new-password"
               label="Confirmar nova senha"
               type="password"
@@ -153,7 +147,7 @@ export function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-[2px] bg-ink text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#2A2A2A] disabled:opacity-60 cursor-pointer"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(180,95,62,0.55)] hover:bg-terracotta-hover disabled:opacity-60 cursor-pointer"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               Redefinir senha
@@ -162,20 +156,20 @@ export function ForgotPasswordPage() {
         )}
 
         {step === 'done' && (
-          <div className="space-y-6">
-            <div className="flex items-start gap-3 border-l-2 border-success bg-success/5 p-4 text-sm text-ink">
+          <div className="space-y-5">
+            <div className="flex items-start gap-3 rounded-xl border border-success/25 bg-success/8 p-4 text-sm text-espresso">
               <CheckCircle2 className="h-5 w-5 text-success shrink-0 mt-0.5" />
               <span>{message}</span>
             </div>
             <Link
               to="/login"
-              className="flex h-12 w-full items-center justify-center rounded-[2px] bg-ink text-xs font-semibold uppercase tracking-[0.18em] text-white hover:bg-[#2A2A2A]"
+              className="flex h-12 w-full items-center justify-center rounded-xl bg-terracotta text-sm font-semibold text-white hover:bg-terracotta-hover"
             >
-              Voltar para o login
+              Ir para o login
             </Link>
           </div>
         )}
       </div>
-    </AuthSplitLayout>
+    </AuthCozyLayout>
   );
 }

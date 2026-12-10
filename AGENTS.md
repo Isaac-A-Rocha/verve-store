@@ -15,9 +15,9 @@ Antes de criar ou alterar qualquer arquivo neste repositório, siga rigorosament
    - Respeite a separação `Domain` / `Application` / `Infrastructure` / `Api`. Controllers devem ser finos e sempre retornar DTOs (nunca entidades do EF Core).
    - No React/TypeScript: modo `strict`, sem `any`, sem duplicação, sem código morto e sem banners/badges de debug ou "conta demo" visíveis na UI do cliente.
 
-4. **Design System Editorial (`VERVE STUDIO`):**
-   - Use os tokens definidos em `frontend/src/index.css` (`canvas #FAF9F6`, `surface #FFFFFF`, `ink #111111`, `line #E5E1D8`, `danger #B91C1C`, `success #166534`) e a tipografia `Instrument Serif` + `Plus Jakarta Sans`.
-   - Mantenha a estética editorial de marca real de vestuário (fotografia realista, bordas `2px`, espaçamento generoso, sem visual de template genérico ou rodapé pesado em telas de autenticação).
+4. **Design System Aconchegante & Natural (`verve store`):**
+   - Use os tokens definidos em `frontend/src/index.css` (`cream #F7F3EE`, `surface #FFFDFB`, `espresso #261F1B`, `taupe #6E6259`, `sand-border #E7DDD3`, `terracotta #B45F3E`, `danger #C2413B`, `success #2F7D57`) e a fonte moderna `Plus Jakarta Sans`.
+   - Mantenha uma estética moderna, quente e aconchegante (fotografia com luz natural dourada, cantos arredondados macios `rounded-xl`/`rounded-3xl`, sombras suaves, sem concreto frio, sem fonte serifada rígida e sem rodapé pesado em telas de autenticação).
 
 5. **Validação obrigatória antes de concluir:**
    - Execute `dotnet build backend/VerveStore.sln` e `npm --prefix frontend run build` sem erros e verifique que `.env` não está sendo versionado.

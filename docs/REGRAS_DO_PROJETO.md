@@ -61,26 +61,26 @@ Este documento define os padrões obrigatórios de engenharia, configuração, s
 
 ---
 
-## 4. Design System Editorial — Verve Store
+## 4. Design System Aconchegante & Natural — Verve Store
 
-Todo o front-end deve seguir a identidade visual **Editorial Streetwear / Moda Contemporânea** definida para a marca **VERVE STUDIO**:
+Todo o front-end deve seguir a identidade visual **Aconchegante & Natural** (inspirada em marcas contemporâneas como Insider, Reserva e Alo):
 
 1. **Paleta de Tokens (`src/index.css`):**
-   - **Canvas (fundo principal):** `#FAF9F6` (`--color-canvas`)
-   - **Surface (cards/painéis):** `#FFFFFF` (`--color-surface`)
-   - **Ink (texto principal e CTA primário):** `#111111` (`--color-ink`)
-   - **Ink Muted / Subtle:** `#5C5954` (`--color-ink-muted`) e `#8C8881` (`--color-ink-subtle`)
-   - **Linhas / Bordas hairline:** `#E5E1D8` (`--color-line`)
-   - **Feedback semântico:** erro `#B91C1C` (`--color-danger`), sucesso `#166534` (`--color-success`)
-   - **Regra:** usar sempre os tokens do tema (`bg-canvas`, `text-ink`, `border-line`, etc.) em vez de cores hex aleatórias espalhadas nos componentes.
+   - **Cream (fundo principal):** `#F7F3EE` (`--color-cream`) e `#EFE8DF` (`--color-cream-deep`)
+   - **Surface (cards/painéis):** `#FFFDFB` (`--color-surface`)
+   - **Espresso (texto principal):** `#261F1B` (`--color-espresso`)
+   - **Taupe (textos secundários):** `#6E6259` (`--color-taupe`) e `#9B8F85` (`--color-taupe-light`)
+   - **Bordas suaves:** `#E7DDD3` (`--color-sand-border`)
+   - **Destaque Terracota (CTA principal e foco):** `#B45F3E` (`--color-terracotta`), hover `#9B4E30` e suave `#F4E7E0` (`--color-terracotta-soft`)
+   - **Feedback semântico:** erro `#C2413B` (`--color-danger`), sucesso `#2F7D57` (`--color-success`)
+   - **Regra:** usar sempre os tokens do tema (`bg-cream`, `bg-surface`, `text-espresso`, `bg-terracotta`, `border-sand-border`) em vez de cores hex soltas.
 2. **Tipografia:**
-   - **Display / Editorial:** `Instrument Serif` (`.font-editorial`) para títulos de destaque, campanhas e cabeçalhos principais.
-   - **UI / Corpo / Labels:** `Plus Jakarta Sans` — labels em caixa alta compacta (`11px`, `tracking-[0.12em]`) e botões primários em caixa alta (`tracking-[0.16em]–[0.18em]`).
+   - **Fonte única moderna:** `Plus Jakarta Sans` (pesos `400`, `500`, `600`, `700`), sem fontes serifadas engessadas.
 3. **Estética e Componentes:**
-   - Priorizar **fotografia realista de vestuário** (evitar imagens recortadas artificiais ou ilustrações genéricas).
-   - Bordas precisas (`rounded-[2px]`), divisores finos (`1px`), bastante espaço em branco (respiro visual) e responsividade completa Mobile (`375px`) → Tablet → Desktop (`1280px+`).
-   - Telas de autenticação (Login, Cadastro Etapa 1, Recuperar Senha) usam **split-screen limpo** sem rodapé pesado de e-commerce.
-   - Reutilizar os componentes base (`VerveWordmark`, `EditorialField`, `AuthSplitLayout`, `StoreHeader`) antes de criar variações novas.
+   - Priorizar **fotografia quente, iluminada com luz natural** e clima acolhedor (evitar concreto frio, recortes artificiais ou fundos escuros pesados).
+   - Cantos arredondados confortáveis (`rounded-3xl` / `rounded-[28px]` em painéis, `rounded-xl` em inputs/botões, `rounded-full` em badges e seletores), sombras quentes suaves e bastante respiro visual.
+   - Telas de autenticação (Login, Cadastro Etapa 1, Recuperar Senha) usam **split-screen emoldurado** sem rodapé pesado de e-commerce.
+   - Reutilizar os componentes base (`VerveBrand`, `CozyField`, `AuthCozyLayout`, `StoreHeader`) antes de criar variações novas.
 
 ---
 
