@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Figma Official Palette */
+  --color-primary: #C92071;
+  --color-tertiary: #991956;
+  --color-secondary: #B5B6F2;
+
+  --color-dark-gray: #1F1F1F;
+  --color-dark-gray-2: #474747;
+  --color-dark-gray-3: #666666;
+  --color-light-gray: #8F8F8F;
+  --color-light-gray-2: #CCCCCC;
+  --color-light-gray-3: #F5F5F5;
+
+  --color-warning: #F6AA1C;
+  --color-success: #52CA76;
+  --color-error: #EE4266;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-dark-gray);
+    background-color: #F9F8FE;
+  }
+}
+
+.auth-hero-bg {
+  background: linear-gradient(180deg, #B5B6F2 0%, #EFEFFF 100%);
+}

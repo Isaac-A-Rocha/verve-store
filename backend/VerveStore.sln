@@ -1,0 +1,36 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VerveStore.Domain", "src\VerveStore.Domain\VerveStore.Domain.csproj", "{A1E2F3C4-1111-4A1B-8C2D-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VerveStore.Application", "src\VerveStore.Application\VerveStore.Application.csproj", "{A1E2F3C4-2222-4A1B-8C2D-000000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VerveStore.Infrastructure", "src\VerveStore.Infrastructure\VerveStore.Infrastructure.csproj", "{A1E2F3C4-3333-4A1B-8C2D-000000000003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VerveStore.Api", "src\VerveStore.Api\VerveStore.Api.csproj", "{A1E2F3C4-4444-4A1B-8C2D-000000000004}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A1E2F3C4-1111-4A1B-8C2D-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1E2F3C4-1111-4A1B-8C2D-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1E2F3C4-1111-4A1B-8C2D-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1E2F3C4-1111-4A1B-8C2D-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1E2F3C4-2222-4A1B-8C2D-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1E2F3C4-2222-4A1B-8C2D-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1E2F3C4-2222-4A1B-8C2D-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1E2F3C4-2222-4A1B-8C2D-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1E2F3C4-3333-4A1B-8C2D-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1E2F3C4-3333-4A1B-8C2D-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1E2F3C4-3333-4A1B-8C2D-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1E2F3C4-3333-4A1B-8C2D-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1E2F3C4-4444-4A1B-8C2D-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1E2F3C4-4444-4A1B-8C2D-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1E2F3C4-4444-4A1B-8C2D-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1E2F3C4-4444-4A1B-8C2D-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
