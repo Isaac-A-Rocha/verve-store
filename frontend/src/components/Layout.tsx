@@ -25,7 +25,7 @@ const CAMPAIGN_SLIDES: CampaignSlide[] = [
     id: 'athleisure',
     image: slideAthleisure,
     alt: 'Verve Athletics — Athleisure e rotina esportiva ao ar livre',
-    objectPosition: 'object-[center_18%]',
+    objectPosition: '50% 14%',
     badge: 'Athleisure · Rotina',
     headline: 'Movimento, conforto e performance em cada detalhe.',
     caption: 'Roupas esportivas e acessórios técnicos criados para o treino, a corrida e a sua rotina.',
@@ -35,7 +35,7 @@ const CAMPAIGN_SLIDES: CampaignSlide[] = [
     id: 'running',
     image: slideRunning,
     alt: 'Verve Athletics — Corredores com óculos de corrida ao ar livre',
-    objectPosition: 'object-[center_20%]',
+    objectPosition: '50% 36%',
     badge: 'Corrida · Performance',
     headline: 'Leveza para ir mais longe a cada quilômetro.',
     caption: 'Óculos esportivos de alta proteção, peças ultraleves e tênis feitos para acompanhar o seu ritmo.',
@@ -45,7 +45,7 @@ const CAMPAIGN_SLIDES: CampaignSlide[] = [
     id: 'gym',
     image: slideGym,
     alt: 'Verve Athletics — Casal treinando em estúdio moderno e iluminado',
-    objectPosition: 'object-[center_18%]',
+    objectPosition: '50% 24%',
     badge: 'Treino · Força',
     headline: 'Conforto e sustentação para evoluir juntos.',
     caption: 'Conjuntos de compressão inteligente, camisetas dry-fit e acessórios para cada série.',
@@ -55,7 +55,7 @@ const CAMPAIGN_SLIDES: CampaignSlide[] = [
     id: 'beachvolley',
     image: slideBeachVolley,
     alt: 'Verve Athletics — Vôlei de praia ao pôr do sol',
-    objectPosition: 'object-[center_22%]',
+    objectPosition: '50% 42%',
     badge: 'Beach Sports · Vôlei',
     headline: 'Energia ao ar livre sob o sol da praia.',
     caption: 'Proteção solar UV50+, viseiras, óculos esportivos e modelagem livre para jogar na areia.',
@@ -65,7 +65,7 @@ const CAMPAIGN_SLIDES: CampaignSlide[] = [
     id: 'wellness',
     image: slideWellness,
     alt: 'Verve Athletics — Yoga e mobilidade ao ar livre',
-    objectPosition: 'object-[center_22%]',
+    objectPosition: '50% 30%',
     badge: 'Yoga & Bem-estar',
     headline: 'Equilíbrio entre intensidade e recuperação.',
     caption: 'Tecidos segunda pele, tapetes e garrafas térmicas pensados para o seu momento de pausa.',
@@ -148,7 +148,8 @@ export function AuthCozyLayout({ children, activeTab }: AuthCozyLayoutProps) {
                 key={slide.id}
                 src={slide.image}
                 alt={slide.alt}
-                className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition} transition-all duration-1000 ease-out ${
+                style={{ objectPosition: slide.objectPosition }}
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-out ${
                   isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
                 }`}
               />
