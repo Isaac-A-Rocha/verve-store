@@ -1,7 +1,8 @@
 import { useEffect, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Activity, ChevronLeft, ChevronRight, Eye, EyeOff, LogOut, User } from 'lucide-react';
+import { Activity, ChevronLeft, ChevronRight, Eye, EyeOff, LogOut, Moon, Sun, User } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { useTheme } from '../contexts/ThemeContext';
 
 import slideAthleisure from '../assets/campaign/slide-1-athleisure.jpg';
 import slideRunning from '../assets/campaign/slide-2-running.jpg';
@@ -74,6 +75,21 @@ const CAMPAIGN_SLIDES: CampaignSlide[] = [
 ];
 
 const SLIDE_INTERVAL_MS = 5500;
+
+export function ThemeToggleButton() {
+  const { isDark, toggleTheme } = useTheme();
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+      title={isDark ? 'Modo claro' : 'Modo escuro suave'}
+      className="flex h-9 w-9 items-center justify-center rounded-full border border-sand-border bg-cream/80 text-taupe transition-colors hover:border-taupe-light hover:text-espresso cursor-pointer"
+    >
+      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+    </button>
+  );
+}
 
 export function VerveBrand({ light = false }: { light?: boolean }) {
   return (
@@ -236,35 +252,38 @@ export function AuthCozyLayout({ children, activeTab }: AuthCozyLayoutProps) {
         </aside>
 
         {/* Right Clean Modern Surface Form Panel */}
-        <main className="md:col-span-6 rounded-[24px] lg:rounded-[28px] bg-surface border border-sand-border/90 shadow-[0_20px_50px_-24px_rgba(23,26,24,0.08)] flex flex-col justify-between px-6 sm:px-8 lg:px-10 xl:px-14 py-7 sm:py-9">
-          <div className="flex items-center justify-between gap-4">
+        <main className="md:col-span-6 rounded-[24px] lg:rounded-[28px] bg-surface border border-sand-border/90 shadow-[0_20px_50px_-24px_rgba(23,26,24,0.08)] flex flex-col justify-between px-6 sm:px-8 lg:px-10 xl:px-14 py-7 sm:py-9 transition-colors duration-300">
+          <div className="flex items-center justify-between gap-3">
             <div className="md:hidden">
               <span className="text-xs font-semibold text-terracotta">Verve Athletics</span>
             </div>
-            {activeTab && (
-              <div className="ml-auto inline-flex rounded-full bg-cream p-1 border border-sand-border/80">
-                <Link
-                  to="/login"
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
-                    activeTab === 'login'
-                      ? 'bg-surface text-espresso shadow-xs'
-                      : 'text-taupe hover:text-espresso'
-                  }`}
-                >
-                  Entrar
-                </Link>
-                <Link
-                  to="/cadastro"
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
-                    activeTab === 'register'
-                      ? 'bg-surface text-espresso shadow-xs'
-                      : 'text-taupe hover:text-espresso'
-                  }`}
-                >
-                  Criar conta
-                </Link>
-              </div>
-            )}
+            <div className="ml-auto flex items-center gap-2.5">
+              {activeTab && (
+                <div className="inline-flex rounded-full bg-cream p-1 border border-sand-border/80">
+                  <Link
+                    to="/login"
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                      activeTab === 'login'
+                        ? 'bg-surface text-espresso shadow-xs'
+                        : 'text-taupe hover:text-espresso'
+                    }`}
+                  >
+                    Entrar
+                  </Link>
+                  <Link
+                    to="/cadastro"
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                      activeTab === 'register'
+                        ? 'bg-surface text-espresso shadow-xs'
+                        : 'text-taupe hover:text-espresso'
+                    }`}
+                  >
+                    Criar conta
+                  </Link>
+                </div>
+              )}
+              <ThemeToggleButton />
+            </div>
           </div>
 
           <div className="w-full max-w-[400px] mx-auto my-auto py-8 animate-soft-up">
@@ -309,25 +328,28 @@ export function StoreHeader() {
           </nav>
         </div>
 
-        {user && (
-          <div className="flex items-center gap-3">
-            <Link
-              to="/minha-conta"
-              className="inline-flex items-center gap-2 rounded-full bg-cream px-3.5 py-2 text-xs font-semibold text-espresso hover:bg-cream-deep transition-colors"
-            >
-              <User className="h-3.5 w-3.5 text-terracotta" />
-              <span>Olá, {firstName}</span>
-            </Link>
-            <button
-              type="button"
-              onClick={logout}
-              className="inline-flex items-center gap-1.5 rounded-full border border-sand-border px-3.5 py-2 text-xs font-medium text-taupe hover:border-espresso hover:text-espresso transition-colors cursor-pointer"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Sair
-            </button>
-          </div>
-        )}
+        <div className="flex items-center gap-3">
+          <ThemeToggleButton />
+          {user && (
+            <>
+              <Link
+                to="/minha-conta"
+                className="inline-flex items-center gap-2 rounded-full bg-cream px-3.5 py-2 text-xs font-semibold text-espresso hover:bg-cream-deep transition-colors"
+              >
+                <User className="h-3.5 w-3.5 text-terracotta" />
+                <span>Olá, {firstName}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={logout}
+                className="inline-flex items-center gap-1.5 rounded-full border border-sand-border px-3.5 py-2 text-xs font-medium text-taupe hover:border-espresso hover:text-espresso transition-colors cursor-pointer"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                Sair
+              </button>
+            </>
+          )}
+        </div>
       </div>
     </header>
   );

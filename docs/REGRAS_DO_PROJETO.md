@@ -65,15 +65,11 @@ Este documento define os padrões obrigatórios de engenharia, configuração, s
 
 Todo o front-end deve seguir a identidade visual **Atlética, Moderna e Aconchegante** voltada para **roupas e acessórios esportivos** (inspirada em marcas contemporâneas como On Running, Alo, Track&Field e Lululemon):
 
-1. **Paleta de Tokens (`src/index.css`):**
-   - **Cream / Stone (fundo principal):** `#F5F5F2` (`--color-cream`) e `#EAECE7` (`--color-cream-deep`)
-   - **Surface (cards/painéis):** `#FFFFFF` (`--color-surface`)
-   - **Espresso / Carbon (texto principal):** `#171A18` (`--color-espresso`)
-   - **Taupe / Slate (textos secundários):** `#5B635E` (`--color-taupe`) e `#8A938D` (`--color-taupe-light`)
-   - **Bordas suaves:** `#E2E5E0` (`--color-sand-border`)
-   - **Destaque Forest Green (CTA principal e foco):** `#1E4D3B` (`--color-terracotta`), hover `#15392B` e suave `#E8F2EE` (`--color-terracotta-soft`)
-   - **Feedback semântico:** erro `#C23B3B` (`--color-danger`), sucesso `#1E7A4C` (`--color-success`)
-   - **Regra:** usar sempre os tokens do tema em vez de cores hex soltas.
+1. **Paleta de Tokens (`src/index.css` — Modo Claro e Modo Escuro Suave):**
+   - **Modo Claro:** fundo `#F5F5F2` (`--color-cream`), cartões `#FFFFFF` (`--color-surface`), texto `#171A18` (`--color-espresso`), secundário `#5B635E` (`--color-taupe`), bordas `#E2E5E0` (`--color-sand-border`), destaque **Forest Green** `#1E4D3B` (`--color-terracotta`, hover `#15392B`, suave `#E8F2EE`).
+   - **Modo Escuro Suave (`:root.dark` — sem preto `#000000`):** fundo grafite-musgo `#161A18`, cartões elevados `#1E2421`, inputs `#262E2A`, bordas `#2F3934`, texto off-white `#F1F3F0`, secundário `#A7B0AA`, destaque Forest Green luminoso `#3A8B6B` (hover `#2F7559`, suave `#1D352B`).
+   - **Feedback semântico:** erro (`#C23B3B` claro / `#E26D6D` escuro), sucesso (`#1E7A4C` claro / `#42A874` escuro).
+   - **Regra:** usar sempre os tokens do tema (nunca cores hex soltas ou `#000000`) para que Light e Dark Mode funcionem automaticamente em todas as telas.
 2. **Tipografia:**
    - **Fonte única moderna:** `Plus Jakarta Sans` (pesos `400`, `500`, `600`, `700`, `800`).
 3. **Estética e Categorias Esportivas:**

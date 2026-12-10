@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, ArrowRight, Check, Loader2, Mail, MapPin } from 'lucide-react';
-import { AuthCozyLayout, CozyField, CozySocialButtons, VerveBrand } from '../components/Layout';
+import { AuthCozyLayout, CozyField, CozySocialButtons, ThemeToggleButton, VerveBrand } from '../components/Layout';
 import { useAuth } from '../contexts/AuthContext';
 import { ApiError, authApi, fetchAddressByCep, maskCep, maskCpf, maskPhone } from '../services/authApi';
 
@@ -227,9 +227,12 @@ export function RegisterFormPage() {
       <header className="w-full bg-surface/90 backdrop-blur-md border-b border-sand-border">
         <div className="mx-auto flex h-[72px] max-w-[920px] items-center justify-between px-6">
           <VerveBrand />
-          <span className="rounded-full bg-terracotta-soft px-3.5 py-1 text-xs font-semibold text-terracotta">
-            Passo 2 de 2 · Dados e Entrega
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="rounded-full bg-terracotta-soft px-3.5 py-1 text-xs font-semibold text-terracotta">
+              Passo 2 de 2 · Dados e Entrega
+            </span>
+            <ThemeToggleButton />
+          </div>
         </div>
       </header>
 

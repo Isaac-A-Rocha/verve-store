@@ -3,7 +3,7 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  /* Modern Athletic & Natural Design System — Verve Store */
+  /* Modern Athletic & Natural Design System — Light Mode Tokens */
   --color-cream: #F5F5F2;
   --color-cream-deep: #EAECE7;
   --color-surface: #FFFFFF;
@@ -12,13 +12,36 @@
   --color-taupe-light: #8A938D;
   --color-sand-border: #E2E5E0;
 
-  /* Athletic Pine / Forest Accent (On Running / Alo / Track&Field feel) */
+  /* Athletic Pine / Forest Accent */
   --color-terracotta: #1E4D3B;
   --color-terracotta-hover: #15392B;
   --color-terracotta-soft: #E8F2EE;
 
   --color-danger: #C23B3B;
   --color-success: #1E7A4C;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Soft Graphite-Forest Dark Mode (no harsh #000000 black) */
+:root.dark {
+  color-scheme: dark;
+  --color-cream: #161A18;
+  --color-cream-deep: #262E2A;
+  --color-surface: #1E2421;
+  --color-espresso: #F1F3F0;
+  --color-taupe: #A7B0AA;
+  --color-taupe-light: #7D8882;
+  --color-sand-border: #2F3934;
+
+  --color-terracotta: #3A8B6B;
+  --color-terracotta-hover: #2F7559;
+  --color-terracotta-soft: #1D352B;
+
+  --color-danger: #E26D6D;
+  --color-success: #42A874;
 }
 
 @layer base {

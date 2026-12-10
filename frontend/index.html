@@ -10,8 +10,15 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        if (localStorage.getItem('verve_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {}
+    </script>
   </head>
-  <body class="bg-[#F5F5F2] text-[#171A18] antialiased selection:bg-[#1E4D3B]/15 selection:text-[#171A18]">
+  <body class="bg-cream text-espresso antialiased transition-colors duration-300 selection:bg-terracotta/20 selection:text-espresso">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -17,7 +17,7 @@ Antes de criar ou alterar qualquer arquivo neste repositório, siga rigorosament
 
 4. **Design System Atlético & Natural (`verve athletics` — Roupas & Acessórios Esportivos):**
    - Segmento da loja: **fitness, corrida, treino, athleisure, calçados e acessórios esportivos** (garrafas térmicas, mochilas, bonés dry-fit, meias de compressão, etc.).
-   - Use os tokens definidos em `frontend/src/index.css` (`cream #F5F5F2`, `surface #FFFFFF`, `espresso #171A18`, `taupe #5B635E`, `sand-border #E2E5E0`, destaque Forest Green `#1E4D3B`, `danger #C23B3B`, `success #1E7A4C`) e a fonte moderna `Plus Jakarta Sans`.
+   - Use sempre os tokens semânticos de `frontend/src/index.css` (suporte nativo a **Modo Claro** e **Modo Escuro Suave** `#161A18`/`#1E2421`/`#3A8B6B` via `:root.dark` — nunca usar `#000000` ou cores hex soltas) e a fonte moderna `Plus Jakarta Sans`.
    - Mantenha uma estética esportiva limpa, luminosa, moderna e aconchegante (estilo On Running / Alo / Track&Field, cantos arredondados `rounded-xl`/`rounded-3xl`, sem visual escuro agressivo de academia genérica e sem rodapé pesado em telas de autenticação).
 
 5. **Validação obrigatória antes de concluir:**
