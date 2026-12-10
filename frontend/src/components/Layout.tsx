@@ -25,7 +25,7 @@ const CAMPAIGN_SLIDES: CampaignSlide[] = [
     id: 'athleisure',
     image: slideAthleisure,
     alt: 'Verve Athletics — Athleisure e rotina esportiva ao ar livre',
-    objectPosition: '50% 14%',
+    objectPosition: '50% 18%',
     badge: 'Athleisure · Rotina',
     headline: 'Movimento, conforto e performance em cada detalhe.',
     caption: 'Roupas esportivas e acessórios técnicos criados para o treino, a corrida e a sua rotina.',
@@ -35,7 +35,7 @@ const CAMPAIGN_SLIDES: CampaignSlide[] = [
     id: 'running',
     image: slideRunning,
     alt: 'Verve Athletics — Corredores com óculos de corrida ao ar livre',
-    objectPosition: '50% 50%',
+    objectPosition: '50% 24%',
     badge: 'Corrida · Performance',
     headline: 'Leveza para ir mais longe a cada quilômetro.',
     caption: 'Óculos esportivos de alta proteção, peças ultraleves e tênis feitos para acompanhar o seu ritmo.',
@@ -45,7 +45,7 @@ const CAMPAIGN_SLIDES: CampaignSlide[] = [
     id: 'gym',
     image: slideGym,
     alt: 'Verve Athletics — Casal treinando em estúdio moderno e iluminado',
-    objectPosition: '50% 24%',
+    objectPosition: '50% 28%',
     badge: 'Treino · Força',
     headline: 'Conforto e sustentação para evoluir juntos.',
     caption: 'Conjuntos de compressão inteligente, camisetas dry-fit e acessórios para cada série.',
@@ -55,7 +55,7 @@ const CAMPAIGN_SLIDES: CampaignSlide[] = [
     id: 'beachvolley',
     image: slideBeachVolley,
     alt: 'Verve Athletics — Vôlei de praia ao pôr do sol',
-    objectPosition: '50% 50%',
+    objectPosition: '50% 28%',
     badge: 'Beach Sports · Vôlei',
     headline: 'Energia ao ar livre sob o sol da praia.',
     caption: 'Proteção solar UV50+, viseiras, óculos esportivos e modelagem livre para jogar na areia.',
@@ -65,7 +65,7 @@ const CAMPAIGN_SLIDES: CampaignSlide[] = [
     id: 'wellness',
     image: slideWellness,
     alt: 'Verve Athletics — Yoga e mobilidade ao ar livre',
-    objectPosition: '50% 30%',
+    objectPosition: '50% 42%',
     badge: 'Yoga & Bem-estar',
     headline: 'Equilíbrio entre intensidade e recuperação.',
     caption: 'Tecidos segunda pele, tapetes e garrafas térmicas pensados para o seu momento de pausa.',
@@ -133,12 +133,12 @@ export function AuthCozyLayout({ children, activeTab }: AuthCozyLayoutProps) {
 
   return (
     <div className="min-h-screen w-full bg-cream p-3 sm:p-5 lg:p-6 flex items-stretch justify-center">
-      <div className="w-full max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+      <div className="w-full max-w-[1360px] grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 lg:gap-6 items-stretch">
         {/* Left Framed 5-Slide Athletic Carousel Panel */}
         <aside
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="relative lg:col-span-6 xl:col-span-6 rounded-[24px] lg:rounded-[28px] overflow-hidden bg-[#1D2B24] min-h-[240px] sm:min-h-[280px] lg:min-h-full shadow-[0_20px_50px_-20px_rgba(23,26,24,0.22)] select-none"
+          className="relative md:col-span-6 rounded-[24px] lg:rounded-[28px] overflow-hidden bg-[#1D2B24] min-h-[420px] sm:min-h-[480px] md:min-h-[640px] lg:min-h-full shadow-[0_20px_50px_-20px_rgba(23,26,24,0.22)] select-none"
         >
           {/* Stacked slides for silky crossfade + gentle zoom */}
           {CAMPAIGN_SLIDES.map((slide, idx) => {
@@ -173,17 +173,17 @@ export function AuthCozyLayout({ children, activeTab }: AuthCozyLayoutProps) {
             </div>
 
             {/* Bottom Storytelling + Carousel Controls */}
-            <div className="space-y-5">
-              <div key={currentSlide.id} className="hidden lg:block max-w-md space-y-3 animate-soft-up">
-                <h2 className="text-3xl xl:text-[34px] font-bold leading-[1.15] tracking-[-0.025em] text-white">
+            <div className="space-y-4 lg:space-y-5">
+              <div key={currentSlide.id} className="max-w-md space-y-2.5 lg:space-y-3 animate-soft-up">
+                <h2 className="text-2xl lg:text-3xl xl:text-[34px] font-bold leading-[1.15] tracking-[-0.025em] text-white">
                   {currentSlide.headline}
                 </h2>
-                <p className="text-sm leading-relaxed text-white/85">{currentSlide.caption}</p>
+                <p className="text-xs sm:text-sm leading-relaxed text-white/85">{currentSlide.caption}</p>
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   {currentSlide.pills.map((pill) => (
                     <span
                       key={pill}
-                      className="rounded-full bg-white/18 backdrop-blur-md border border-white/20 px-3 py-1 text-xs font-medium text-white/95"
+                      className="rounded-full bg-white/18 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] sm:text-xs font-medium text-white/95"
                     >
                       {pill}
                     </span>
@@ -236,9 +236,9 @@ export function AuthCozyLayout({ children, activeTab }: AuthCozyLayoutProps) {
         </aside>
 
         {/* Right Clean Modern Surface Form Panel */}
-        <main className="lg:col-span-6 xl:col-span-6 rounded-[24px] lg:rounded-[28px] bg-surface border border-sand-border/90 shadow-[0_20px_50px_-24px_rgba(23,26,24,0.08)] flex flex-col justify-between px-6 sm:px-10 xl:px-14 py-7 sm:py-9">
+        <main className="md:col-span-6 rounded-[24px] lg:rounded-[28px] bg-surface border border-sand-border/90 shadow-[0_20px_50px_-24px_rgba(23,26,24,0.08)] flex flex-col justify-between px-6 sm:px-8 lg:px-10 xl:px-14 py-7 sm:py-9">
           <div className="flex items-center justify-between gap-4">
-            <div className="lg:hidden">
+            <div className="md:hidden">
               <span className="text-xs font-semibold text-terracotta">Verve Athletics</span>
             </div>
             {activeTab && (
